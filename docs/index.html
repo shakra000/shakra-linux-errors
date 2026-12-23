@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is shouting on your server · Shakra</title>
+<meta name="description" content="Paste your journalctl error output and see which units are complaining, how often, and the newest thing each one said. Free, no account, no cookies.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="https://shakrama.blogspot.com/" title="Shakra, free coding and cyber security lessons">
+    <img class="brand-logo" src="logo.png" alt="Shakra logo" width="52" height="52">
+    <span class="brand-text">
+      <span class="mark">SHAKRA<span class="slash">/</span></span>
+      <span class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</span>
+    </span>
+  </a>
+  <nav class="links" aria-label="Shakra links">
+    <a href="https://shakrama.blogspot.com/">Blog</a>
+    <a href="https://github.com/shakra000">GitHub</a>
+    <a href="https://www.youtube.com/@Shakra_2200">YouTube</a>
+  </nav>
+</header>
+
+<main>
+  <h1>What is shouting on your server</h1>
+  <p class="lede">A journal full of errors is hard to read line by line. Paste it here and the noise becomes a short list: which unit is complaining, how many times, and the newest thing it said. The one with the highest count is usually the one to fix first.</p>
+  <p class="lede ar" lang="ar" dir="rtl">سجل الأخطاء الطويل صعب يتقرأ سطر سطر. الصقه هون وبيصير قائمة قصيرة: أي خدمة عم تشتكي، كم مرة، وآخر شي قالته — واللي عددهن أكبر عادةً هو اللي لازم تصلحه أول شي.</p>
+
+  <div class="layout">
+    <section class="card input-col" aria-label="Paste the journal">
+      <h2>1. Get the errors</h2>
+      <pre class="cmd"><code>journalctl -p err -n 300 --no-pager -o short-iso</code></pre>
+      <p class="hint">Run that on the machine that is complaining, then paste the output on the right of this box. If you are not on the server, run <code>sudo journalctl</code> for the system log.</p>
+
+      <h2>2. Paste it here</h2>
+      <label class="field-label" for="input">The journal lines</label>
+      <textarea id="input" spellcheck="false" dir="ltr" placeholder="2026-12-23T07:58:12+0200 shop nginx[812]: upstream timed out&#10;2026-12-23T07:59:01+0200 shop postgresql@14-main[902]: FATAL: could not write to file"></textarea>
+
+      <div class="toolbar">
+        <button type="button" class="primary" id="sample">Try it with a sample</button>
+        <button type="button" class="ghost" id="clear">Clear</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="card result-col" aria-label="Who is complaining">
+      <div class="result-head">
+        <h2>Who is complaining</h2>
+        <p id="summary" class="summary">Nothing pasted yet.</p>
+      </div>
+      <div id="rows" class="rows" role="table" aria-label="Each unit with its count and newest message"></div>
+    </section>
+  </div>
+
+  <section class="card cli">
+    <h2>Or run the whole check</h2>
+    <p class="hint">The script does the same grouping on the machine itself, and adds the two things people forget: failed units, and how full the disk is.</p>
+    <pre class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/shakra000/shakra-linux-errors/main/errors.sh -o errors.sh
+chmod +x errors.sh
+./errors.sh                 # live journal, failed units, disk
+./errors.sh --limit 50      # fewer lines
+./errors.sh --journal saved.log</code></pre>
+    <p class="hint">It reads the journal with <code>journalctl -p err</code>, so it needs the same permissions as that command: your own services work as a normal user, everything needs sudo.</p>
+  </section>
+
+  <p class="note">A line is grouped by the unit in front of the message: <code>nginx[812]:</code> becomes <code>nginx</code>, <code>cron.service:</code> becomes <code>cron.service</code>, and lines with no unit (the kernel) are grouped as <code>kernel</code>. Lines that only mark a boot are ignored.</p>
+</main>
+
+<footer>
+  <p>Built by <a href="https://shakrama.blogspot.com/">Shakra</a> · MIT licence · No cookies, no personal data. Visits: <span id="visits">&mdash;</span>.
+     <span class="foot-links"><a href="https://shakrama.blogspot.com/">Blog</a> · <a href="https://github.com/shakra000">GitHub</a> · <a href="https://www.youtube.com/@Shakra_2200">YouTube</a></span></p>
+</footer>
+
+<script src="errors.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var el = document.getElementById("visits");
+  if (!el || !window.fetch) return;
+  fetch("https://abacus.jasoncameron.dev/hit/shakra-tools/shakra-linux-errors", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) { if (data && typeof data.value === "number") el.textContent = data.value; })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
