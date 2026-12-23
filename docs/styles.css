@@ -340,13 +340,14 @@ textarea { max-width: 100%; }
 .detail { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
 .detail b { color: var(--text); font-weight: 400; font-family: var(--mono); font-size: 11.5px; }
 @media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
   .unit-row { grid-template-columns: 44px minmax(0, 1fr); }
   .detail { grid-column: 1 / -1; }
 }
 @media print {
   .unit-row { display: block !important; border-bottom: 1px solid #ddd !important; padding: 6px 2px !important; }
-  .ucount { display: inline-block !important; width: 38px !important; color: #000 !important; }
-  .unit { display: inline-block !important; width: 200px !important; color: #000 !important; }
-  .detail { display: inline !important; color: #000 !important; }
+  .ucount { display: inline-block !important; width: 26px !important; margin-right: 8px !important; color: #000 !important; }
+  .unit { display: inline-block !important; width: auto !important; margin-right: 10px !important; color: #000 !important; }
+  .detail { display: block !important; margin-left: 34px !important; color: #000 !important; }
   .detail b { color: #000 !important; }
 }
