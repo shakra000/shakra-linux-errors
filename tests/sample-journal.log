@@ -1,0 +1,6 @@
+2026-12-23T07:58:12+0200 shop nginx[812]: upstream timed out (110: Connection timed out) while reading response header
+2026-12-23T07:59:01+0200 shop postgresql@14-main[902]: FATAL: could not write to file "pg_wal/xlogtemp.42"
+2026-12-23T08:00:00+0200 shop nginx[812]: upstream timed out again, this time on /checkout
+2026-12-23T08:01:00+0200 shop kernel: EXT4-fs error (device sda1): unable to read block
+2026-12-23T08:02:00+0200 shop cron.service: Failed to start
+-- Boot 9f3c2a --
