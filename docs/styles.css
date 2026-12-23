@@ -326,6 +326,10 @@ footer a { color: var(--text); }
 }
 
 /* ---- errors page ---- */
+.input-col, .result-col { min-width: 0; }
+pre.cmd { max-width: 100%; }
+textarea { max-width: 100%; }
+
 .unit-row {
   display: grid; grid-template-columns: 56px 190px minmax(0, 1fr); gap: 10px; align-items: baseline;
   padding: 8px 4px; border-bottom: 1px solid rgba(27, 38, 53, 0.7); font-size: 13.5px;
@@ -344,4 +348,5 @@ footer a { color: var(--text); }
   .ucount { display: inline-block !important; width: 38px !important; color: #000 !important; }
   .unit { display: inline-block !important; width: 200px !important; color: #000 !important; }
   .detail { display: inline !important; color: #000 !important; }
+  .detail b { color: #000 !important; }
 }
